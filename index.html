@@ -6960,8 +6960,9 @@ document.addEventListener("carta-open",function(e){
   +'<div id="m64scroll" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Georgia,serif;font-size:15.5px;line-height:1.6;color:#222;white-space:pre-wrap;padding-right:6px">'+letter.replace(/</g,"&lt;")+'</div></div>'
   +'<button id="m64close" style="position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:16px;padding:12px 30px;border-radius:24px;border:2px solid #fff;background:rgba(0,40,120,.55);color:#fff">Fechar a carta</button>';
   document.body.appendChild(d);
-  var yt=document.createElement("iframe");yt.src="https://www.youtube.com/embed/kdkNwX9K15k?autoplay=1&enablejsapi=1&controls=0";yt.allow="autoplay";yt.style.cssText="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none";d.appendChild(yt);
-  setTimeout(function(){try{yt.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[15]}),"*")}catch(e){}},1500);
+  var yt=document.createElement("div");yt.id="m64yt";yt.style.cssText="position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none";d.appendChild(yt);
+  var __playYT=function(){try{new YT.Player("m64yt",{videoId:"kdkNwX9K15k",playerVars:{autoplay:1,controls:0},events:{onReady:function(ev){ev.target.setVolume(15);ev.target.playVideo()}}})}catch(e){}};
+  if(window.YT&&YT.Player)__playYT();else{var __s=document.createElement("script");__s.src="https://www.youtube.com/iframe_api";document.head.appendChild(__s);window.onYouTubeIframeAPIReady=__playYT}
   var au=new Audio(window.ASSET_MAP["assets/carta-voz.mp3"]);au.play().catch(function(){});d._au=au;
   var sc=document.getElementById("m64scroll");
   au.addEventListener("timeupdate",function(){if(sc&&au.duration)sc.scrollTop=(sc.scrollHeight-sc.clientHeight)*(au.currentTime/au.duration)});
