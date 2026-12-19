@@ -6955,11 +6955,13 @@ document.addEventListener("carta-open",function(e){
   if(document.getElementById("m64letter"))return;
   var d=document.createElement("div");d.id="m64letter";
   d.style.cssText="position:fixed;inset:0;z-index:99999;background:#1a56db url('"+window.ASSET_MAP["assets/carta-bg.jpg"]+"') center/cover no-repeat";
-  d.innerHTML='<div style="position:absolute;left:3%;top:14%;width:50%;height:64%;background:rgba(255,252,240,.72);border-radius:6px;box-shadow:0 8px 40px rgba(0,0,60,.45);padding:20px 18px;box-sizing:border-box;display:flex;flex-direction:column">'
+  d.innerHTML='<div style="position:absolute;left:2%;top:16%;width:44%;height:60%;background:rgba(255,252,240,.72);border-radius:6px;box-shadow:0 8px 40px rgba(0,0,60,.45);padding:20px 18px;box-sizing:border-box;display:flex;flex-direction:column">'
   +'<div style="font-family:Georgia,serif;font-size:21px;color:#333;margin-bottom:10px">Querida Maria:</div>'
-  +'<div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Georgia,serif;font-size:16.5px;line-height:1.6;color:#222;white-space:pre-wrap;padding-right:6px">'+letter.replace(/</g,"&lt;")+'</div></div>'
+  +'<div id="m64scroll" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Georgia,serif;font-size:15.5px;line-height:1.6;color:#222;white-space:pre-wrap;padding-right:6px">'+letter.replace(/</g,"&lt;")+'</div></div>'
   +'<button id="m64close" style="position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:16px;padding:12px 30px;border-radius:24px;border:2px solid #fff;background:rgba(0,40,120,.55);color:#fff">Fechar a carta</button>';
   document.body.appendChild(d);var au=new Audio(window.ASSET_MAP["assets/carta-voz.mp3"]);au.play().catch(function(){});d._au=au;
+  var sc=document.getElementById("m64scroll");
+  au.addEventListener("timeupdate",function(){if(sc&&au.duration)sc.scrollTop=(sc.scrollHeight-sc.clientHeight)*(au.currentTime/au.duration)});
   var __close=function(ev){ev.stopPropagation();ev.preventDefault();window.__cartaClosed=true;window.__cartaDone=true;if(d._au)d._au.pause();d.remove()};
   var __b=document.getElementById("m64close");__b.addEventListener("pointerdown",__close,true);__b.addEventListener("click",__close,true);
  },350);
