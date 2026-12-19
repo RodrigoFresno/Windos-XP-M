@@ -1735,7 +1735,7 @@ var PRESETS=USER_PICS;
 var users=[],currentUser=null,bootedOnce=false,balloonShown=false;
 var STORE_KEY="xp-boot-experience-users-v1";
 function saveUsers(){try{localStorage.setItem(STORE_KEY,JSON.stringify(users))}catch(e){}}
-function loadUsers(){try{var raw=localStorage.getItem(STORE_KEY);if(raw){var arr=JSON.parse(raw);if(arr&&arr.length)users=arr}}catch(e){}}
+function loadUsers(){try{var raw=localStorage.getItem(STORE_KEY);if(raw){var arr=JSON.parse(raw);if(arr&&arr.length)users=arr}}catch(e){} if(!users.length){users=[{id:"maria",name:"Maria",avatar:null,preset:0,pass:""}];bootedOnce=true}}
 loadUsers();bootedOnce=users.length>0;
 var pendingPhoto=null,pendingPreset=0,photoImg=null;
 var trashItems=[{name:"rascunho-antigo.txt",icon:"txt"},{name:"foto-borrada.jpg",icon:"jpg"}];
@@ -1894,8 +1894,7 @@ async function powerOn(){
  await runXpBoot();
  show("blackout");await sleep(260);
  var hdd2=$("#ledHdd");if(hdd2)hdd2.classList.remove("blink");
- if(!bootedOnce||users.length===0){openSetup(null);setTimeout(function(){$("#setupName").focus()},350);}
- else showLogin();
+ showLogin();
  powerBusy=false;
 }
 $("#powerBtn").addEventListener("click",powerOn);
