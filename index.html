@@ -5800,9 +5800,7 @@ document.addEventListener("keydown",function(e){
    lastFastEl=el;lastFastT=Date.now();lastFastX=e.clientX;lastFastY=e.clientY;
    el.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}));
  },true);
- var __showCarta=function(){document.dispatchEvent(new Event("carta-open"))};
-new MutationObserver(function(){if(document.body.textContent.indexOf("Não era pra abrir")!==-1&&!document.getElementById("m64letter"))__showCarta()}).observe(document.body,{childList:true,subtree:true});
-document.addEventListener("carta-open",function(e){
+ document.addEventListener("click",function(e){
    /* O clique nativo que segue o toque é SEMPRE descartado, mire ele
       onde mirar: se a ação do toque trocou a tela (ex.: criar conta ->
       login), o navegador entrega esse clique no botão novo que ficou
@@ -6952,7 +6950,8 @@ appMount.limewire=function(el){
 <script>
 (function(){
 var letter="Não era pra abrir...\n\nMas já que você abriu, amor, fica. E não finge que não tá sorrindo.\n\nMaria,\n\nEu escondi essa carta aqui no meio desse computador velho porque eu sabia que você ia fuçar em tudo, igualzinho você fuça na minha vida desde o dia 27/07. E olha que desde aquele dia a gente nunca mais se desgrudou, né? Vai fazer cinco meses e eu ainda sinto saudade de você cinco minutos depois de te ver. Isso é normal? Provavelmente não. Mas é a gente.\n\nVocê entrou na minha vida e virou tudo do melhor jeito: virou meu rock favorito, minha Fresno tocando no talo, meu show que eu quero repetir mil vezes do seu lado. A gente já foi num show da Fresno juntos e eu juro que, no meio daquela multidão toda, eu só conseguia olhar pra você pensando: é ela. É com ela.\n\nE tem uma coisa que me ganha todos os dias e que talvez você nem perceba o tamanho: o jeito que você ama a Chloe. Ver você com a minha filha, o carinho, a paciência, o amor de verdade... isso me faz te amar ainda mais, de um jeito que nem cabe nessa carta. Você não entrou só na minha vida, amor. Você virou família.\n\nA gente se diverte, a gente ri de besteira, a gente namora, a gente sente uma saudade absurda um do outro e a gente tem planos, planos de verdade: morar junto, no seu apartamento, construir nosso cantinho, nossa rotina, nossa vida. Eu mal posso esperar pra acordar do seu lado todos os dias e reclamar que você roubou meu cobertor, porque eu sei que você vai roubar.\n\nVocê é linda, é forte, é engraçada, é brava do jeitinho que eu amo e tem o coração mais gigante que eu conheço. Você é a melhor parte dos meus dias, meu lugar favorito no mundo e a pessoa que eu escolho todos os dias, sem pensar duas vezes.\n\nSe eu pudesse escolher mil vezes, em mil vidas diferentes, eu te encontrava em todas, no mesmo 27/07, e escolhia você de novo.\n\nEu te amo hoje, amanhã, daqui a cinco meses, daqui a cinquenta anos.\n\nEu te amo, Rodrigo. Pra sempre.";
-document.addEventListener("click",function(e){
+new MutationObserver(function(){if(document.body.textContent.indexOf("Não era pra abrir")!==-1&&!document.getElementById("m64letter"))document.dispatchEvent(new Event("carta-open"))}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("carta-open",function(e){
   setTimeout(function(){
   if(document.getElementById("m64letter"))return;
   var d=document.createElement("div");d.id="m64letter";
